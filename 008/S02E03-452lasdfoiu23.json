@@ -1,0 +1,125 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "robotid API",
+        "version": "1.0.0",
+        "description": "Your goal is to generate robot image and send the URL of the image to the report endpoint."
+    },
+    "servers": [
+        {
+            "url": "https://c3ntrala.ag3nts.org"
+        }
+    ],
+    "paths": {
+        "/data/{apikey}/robotid.json": {
+            "get": {
+                "summary": "Retrieve description of the robot",
+                "description": "Fetch a text file containing description.",
+                "parameters": [
+                    {
+                        "name": "apikey",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "YOUR-KEY"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "JSON text file content",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "description": {
+                                            "type": "string",
+                                            "description": "Description of the robot",
+                                            "example": "sample description"
+                                        }
+                                    },
+                                    "required": [
+                                        "description"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Plain text file content",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string",
+                                    "example": "Information that the API key is invalid or the file does not exist."
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/report": {
+            "post": {
+                "summary": "Submit report",
+                "description": "Send URL of the generated image",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "task": {
+                                        "type": "string",
+                                        "description": "Task name identifier",
+                                        "example": "robotid"
+                                    },
+                                    "apikey": {
+                                        "type": "string",
+                                        "description": "Your API key",
+                                        "example": "API-KEY"
+                                    },
+                                    "answer": {
+                                        "type": "string",
+                                        "description": "The image URL",
+                                        "example": "https://example.com/image.jpg"
+                                    }
+                                },
+                                "required": [
+                                    "task",
+                                    "apikey",
+                                    "answer"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Report successfully submitted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "code": {
+                                            "type": "integer",
+                                            "example": 0
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "{{FLG:....}}"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

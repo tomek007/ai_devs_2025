@@ -1,0 +1,112 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Cenzura API",
+    "version": "1.0.0",
+    "description": "Your goal is to remove PII (Personal Identifiable Information) from the text file and submit the report with the fixed data."
+  },
+  "servers": [
+    {
+      "url": "https://c3ntrala.ag3nts.org"
+    }
+  ],
+  "paths": {
+    "/data/{apikey}/cenzura.txt": {
+      "get": {
+        "summary": "Retrieve censorship data file",
+        "description": "Fetch a text file containing the censorship data using an API key.",
+        "parameters": [
+          {
+            "name": "apikey",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "YOUR-KEY"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Plain text file content",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string",
+                  "example": "example censorship data content"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Plain text file content",
+            "content": {
+                "text/plain": {
+                    "schema": {
+                        "type": "string",
+                        "example": "Information that the API key is invalid or the file does not exist."
+                    }
+                }
+            }
+          }
+        }
+      }
+    },
+    "/report": {
+      "post": {
+        "summary": "Submit report",
+        "description": "Send a censored data report",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "task": {
+                    "type": "string",
+                    "description": "Task name identifier",
+                    "example": "CENZURA"
+                  },
+                  "apikey": {
+                    "type": "string",
+                    "description": "Your API key",
+                    "example": "API-KEY"
+                  },
+                  "answer": {
+                    "type": "string",
+                    "description": "The censored text report",
+                    "example": "Podejrzany CENZURA zamieszkały w CENZURA, przy ulicy CENZURA. Ma CENZURA lat."
+                  }
+                },
+                "required": ["task", "apikey", "answer"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Report successfully submitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "example": 0
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "{{FLG:....}}"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
